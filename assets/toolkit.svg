@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="860" height="272" viewBox="0 0 860 272" role="img">
+<style>
+text{font-family:'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;}
+.t{fill:#e6edf3;} .m{fill:#8b949e;} .r{fill:#e8413c;} .g{fill:#e3b04b;}
+.fade{opacity:0;animation:fade .9s ease-out forwards;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+<defs>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8413c"/><stop offset="1" stop-color="#e3b04b"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="859" height="271" rx="18" fill="#161b22" stroke="#30363d"/>
+<rect x="48" y="36" width="179" height="200" rx="14" fill="#0d1117" stroke="#30363d"/><circle cx="72" cy="66" r="6" fill="#e8413c"/><text x="88" y="72" font-size="17" font-weight="700" class="t">Research</text><text x="72" y="110" font-size="14" class="m">User interviews</text><text x="72" y="142" font-size="14" class="m">Card sorting</text><text x="72" y="174" font-size="14" class="m">Usability testing</text><text x="72" y="206" font-size="14" class="m">Benchmarking</text><rect x="243" y="36" width="179" height="200" rx="14" fill="#0d1117" stroke="#30363d"/><circle cx="267" cy="66" r="6" fill="#e3b04b"/><text x="283" y="72" font-size="17" font-weight="700" class="t">Design</text><text x="267" y="110" font-size="14" class="m">UX/UI</text><text x="267" y="142" font-size="14" class="m">Info architecture</text><text x="267" y="174" font-size="14" class="m">Prototyping</text><text x="267" y="206" font-size="14" class="m">Design systems</text><rect x="438" y="36" width="179" height="200" rx="14" fill="#0d1117" stroke="#30363d"/><circle cx="462" cy="66" r="6" fill="#58a6ff"/><text x="478" y="72" font-size="17" font-weight="700" class="t">Tools</text><text x="462" y="110" font-size="14" class="m">Figma</text><text x="462" y="142" font-size="14" class="m">Miro</text><text x="462" y="174" font-size="14" class="m">Jira</text><text x="462" y="206" font-size="14" class="m">Slack</text><rect x="633" y="36" width="179" height="200" rx="14" fill="#0d1117" stroke="#30363d"/><circle cx="657" cy="66" r="6" fill="#3fb950"/><text x="673" y="72" font-size="17" font-weight="700" class="t">Code</text><text x="657" y="110" font-size="14" class="m">HTML</text><text x="657" y="142" font-size="14" class="m">CSS / LESS / SASS</text><text x="657" y="174" font-size="14" class="m">Bootstrap</text><text x="657" y="206" font-size="14" class="m">Email templates</text>
+</svg>

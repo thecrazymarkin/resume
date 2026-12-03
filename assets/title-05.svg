@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="76" viewBox="0 0 860 76">
+<style>text{font-family:'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;}</style>
+<defs><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#e8413c"/><stop offset="1" stop-color="#e3b04b" stop-opacity="0"/></linearGradient></defs>
+<text x="4" y="46" font-size="30" font-weight="800" fill="#e8413c">05</text>
+<text x="62" y="46" font-size="30" font-weight="800" fill="#e6edf3">Design Process</text>
+<text x="856" y="46" font-size="14" fill="#8b949e" text-anchor="end">how I work</text>
+<rect x="4" y="62" width="852" height="2" fill="url(#a)"/>
+</svg>

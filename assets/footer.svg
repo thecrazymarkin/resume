@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="90" viewBox="0 0 860 90">
+<style>text{font-family:'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;}</style>
+<defs><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#e8413c" stop-opacity="0"/><stop offset=".5" stop-color="#e3b04b"/><stop offset="1" stop-color="#e8413c" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="10" width="860" height="2" fill="url(#a)"/>
+<text x="430.0" y="52" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="middle">Designing for the people who keep things moving.</text>
+<text x="430.0" y="78" font-size="13" fill="#8b949e" text-anchor="middle">— Manish Kumar</text>
+</svg>

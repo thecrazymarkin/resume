@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="860" height="290" viewBox="0 0 860 290" role="img">
+<style>
+text{font-family:'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;}
+.t{fill:#e6edf3;} .m{fill:#8b949e;} .r{fill:#e8413c;} .g{fill:#e3b04b;}
+.fade{opacity:0;animation:fade .9s ease-out forwards;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+<defs>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8413c"/><stop offset="1" stop-color="#e3b04b"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="859" height="289" rx="18" fill="#161b22" stroke="#30363d"/>
+<line x1="70" y1="50" x2="70" y2="242" stroke="#30363d" stroke-width="2"/><circle cx="70" cy="50" r="7" fill="#0d1117" stroke="#e3b04b" stroke-width="3"/>
+<text x="100" y="56" font-size="14" font-weight="700" class="g">2016 – 2020</text>
+<text x="230" y="56" font-size="18" font-weight="700" class="t">Web Designer</text>
+<text x="230" y="80" font-size="14" class="m">Website Toolbox, Noida · Forum themes, landing pages, mailers, HTML/SASS</text><circle cx="70" cy="146" r="7" fill="#0d1117" stroke="#e3b04b" stroke-width="3"/>
+<text x="100" y="152" font-size="14" font-weight="700" class="g">2020 – 2022</text>
+<text x="230" y="152" font-size="18" font-weight="700" class="t">Product Designer</text>
+<text x="230" y="176" font-size="14" class="m">QA InfoTech, Noida · Allscripts, Phunflix, Phando, Validate ME</text><circle cx="70" cy="242" r="9" fill="#e8413c" stroke="#e8413c" stroke-width="3"/>
+<text x="100" y="248" font-size="14" font-weight="700" class="g">2022 – Now</text>
+<text x="230" y="248" font-size="18" font-weight="700" class="t">Consultant · Sr. Product Designer</text>
+<text x="230" y="272" font-size="14" class="m">Ernst &amp; Young, Bengaluru · Air India, IDFC FIRST, ICICI, ESG Compass</text>
+</svg>
