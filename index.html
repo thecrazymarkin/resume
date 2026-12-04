@@ -245,6 +245,36 @@ footer a{text-decoration:none}
 @media(max-width:980px){.arch{margin:0 auto}.ch1{left:-6%}.ch2{right:-4%}figure.me figcaption{margin:40px auto 0}.k1{left:-24px}.k2{right:-24px}}
 @media(max-width:600px){.ch1{left:-10px;top:8%}.ch2{right:-10px;bottom:8%}.chip{padding:10px 12px}.chip b{font-size:15px}.chip span{font-size:11px}.kicker{letter-spacing:.18em;font-size:12px}.kicker::before{width:28px}.brk{display:none}.arch::before{inset:-10px}figure.me figcaption{letter-spacing:.1em;font-size:11px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role i{animation:none}}
+/* interactions */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#c7457a,#f3c2d2)}
+nav{position:sticky}
+.links a.on{color:var(--ink)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:#e48aa8;transform:scaleX(0);transition:transform .25s}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.w,.rc,.tk>div,.hm,.edu,.certs{position:relative;isolation:isolate}
+.glow::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#f3a6c2cc,#c7457a55 30%,transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),#ff5a6e0f,transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+.glow:hover::before,.glow:hover::after{opacity:1}
+.btn{transition:transform .2s,box-shadow .3s,border-color .2s,background .2s}
+.btn span{display:inline-block;transition:transform .25s}
+.btn:hover span{transform:translateX(4px)}
+.btn:hover span[aria-hidden]{transform:translate(3px,-3px)}
+.ctas .btn.plum:hover span{transform:translateX(5px)}
+.btn.plum:hover{box-shadow:0 14px 50px -8px #e0789ecc}
+.btn:not(.plum):hover{box-shadow:0 0 0 4px #e48aa81f}
+.arch{transition:transform .4s cubic-bezier(.2,.7,.2,1);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.arch::before{transition:border-color .4s,box-shadow .4s}
+.arch:hover::before{border-color:#c7457a;box-shadow:0 0 40px -6px #c7457a88,inset 0 0 30px -10px #c7457a66}
+.chip{animation:float 6s ease-in-out infinite}
+.ch2{animation-delay:-3s}
+@keyframes float{50%{translate:0 -8px}}
+.cell:hover,.cell:focus-visible{box-shadow:0 0 16px #f0b6c9aa}
+.chips button,.tags span,.feats>div{transition:border-color .2s,background .2s,box-shadow .2s}
+.feats>div:hover{border-color:#e48aa866;box-shadow:0 0 0 3px #e48aa814}
+.js .rv{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.chip{animation:none}.arch{transform:none!important}.js .rv{opacity:1;translate:none;transition:none}.prog{display:none}}
 </style>
 </head>
 <body>
@@ -258,6 +288,7 @@ footer a{text-decoration:none}
   <button class="btn menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Open menu</button>
   <a class="btn cv" href="#experience">Resume</a>
  </div>
+ <i class="prog" id="prog" aria-hidden="true"></i>
 </nav>
 
 <main id="main">
@@ -575,6 +606,21 @@ const mb=document.getElementById('menuBtn'),ln=document.getElementById('links');
 mb.addEventListener('click',()=>{const o=ln.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close menu':'Open menu'});
 ln.addEventListener('click',e=>{if(e.target.tagName==='A'){ln.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Open menu'}});
 
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.w,.rc,.tk>div,.hm,.edu,.certs').forEach(el=>{el.classList.add('glow');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+const arch=document.querySelector('.arch');
+if(arch&&!RM){arch.addEventListener('pointermove',e=>{const r=arch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;arch.style.setProperty('--ry',(x*8)+'deg');arch.style.setProperty('--rx',(-y*8)+'deg')});arch.addEventListener('pointerleave',()=>{arch.style.setProperty('--ry','0deg');arch.style.setProperty('--rx','0deg')})}
+const prog=document.getElementById('prog');
+const navLinks=[...document.querySelectorAll('.links a')];const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<160)cur=sc.id}navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if('IntersectionObserver' in window&&!RM){document.documentElement.classList.add('js');
+ const rv=document.querySelectorAll('.w,.rc,.tk>div,.hm,.job,.pr li,.mile>div,.also>div,.stats>div');rv.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms'});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>io.observe(el));
+ setTimeout(()=>rv.forEach(el=>el.classList.add('in')),4000);
+ const cnt=document.querySelectorAll('.stats strong,.hstats strong');const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;co.unobserve(en.target);const el=en.target,t=el.textContent,m=t.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m)return;const end=parseFloat(m[1]),dec=m[1].includes('.')?1:0,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1100),v=end*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+m[2];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});cnt.forEach(el=>co.observe(el));
+}
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Designermanishk@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='Select the address to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
 }
