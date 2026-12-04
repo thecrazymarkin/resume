@@ -118,6 +118,27 @@ td.n{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px}
 .lstats div{padding:18px 0;border-top:1px solid var(--line)}
 .lstats strong{display:block;font-size:34px;letter-spacing:-.03em}
 .lstats span{color:var(--mute);font-size:15px}
+.hm{margin-top:44px;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,56px);background:radial-gradient(800px 400px at 100% 0,#ff5a6e14,transparent 60%),var(--card)}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.hstats span{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.hstats strong{display:block;font:400 clamp(48px,6vw,84px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:10px 0 8px;color:var(--ink)}
+.hstats small{font-size:13px;color:var(--mute)}
+.hgrid-wrap{overflow-x:auto;padding:30px 0 6px}
+.hgrid{display:flex;gap:6px;min-width:760px}
+.hq{flex:1;display:grid;grid-template-rows:20px repeat(3,auto);gap:6px}
+.hq .lab{font:500 13px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.cell{aspect-ratio:1;border-radius:7px;border:0;padding:0;background:#1f1219;cursor:pointer;transition:transform .15s}
+.cell:hover,.cell:focus-visible{transform:scale(1.18);outline:2px solid var(--ink);outline-offset:1px}
+.cell.empty{background:#170d13;cursor:default}
+.c1{background:#4a1d2e}.c2{background:#6e2440}.c3{background:#9b2c55}.c4{background:#c7457a}.c5{background:#f0b6c9;box-shadow:0 0 14px #f0b6c966}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.hfoot #tip{margin:0;background:none;padding:0;min-height:0;font-size:16px}
+.hleg{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+.hleg i,.hkey i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.hleg span:first-child{margin-right:6px}.hleg span:last-child{margin-left:6px}
+.hkey{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;color:var(--mute);font-size:13px}
+.hkey span{display:inline-flex;gap:8px;align-items:center}
+@media(max-width:820px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* work */
 .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .works .w:not(.big) h3{font-size:clamp(24px,2.2vw,30px)}
@@ -285,19 +306,23 @@ footer a{text-decoration:none}
 
 <section class="band" id="log">
  <div class="wrap">
-  <div class="eyebrow"><b>02</b>Project log</div>
-  <h2>Eleven industries, <em>one square</em> per product.</h2>
-  <div class="logwrap">
-   <div class="log">
-    <div id="lg"></div>
-    <div class="legend mono"><i style="background:#5b2233"></i> Website Toolbox <i style="background:#a32c43"></i> QA InfoTech <i style="background:var(--acc)"></i> EY <i style="background:var(--gold)"></i> Now</div>
-    <div id="tip" aria-live="polite">Hover or tap a square to see the project.</div>
+  <div class="eyebrow"><b>02</b>Design log</div>
+  <h2>A decade of designing, <em>one month</em> at a time.</h2>
+  <div class="hm">
+   <div class="hstats">
+    <div><span class="mono">Months designing</span><strong id="hmMonths">126</strong><small class="mono">Jul 2016 – Dec 2026</small></div>
+    <div><span class="mono">Companies</span><strong>3</strong><small class="mono">Website Toolbox → EY</small></div>
+    <div><span class="mono">Longest project</span><strong>2.5</strong><small class="mono">years · Air India</small></div>
+    <div><span class="mono">Industries</span><strong>11</strong><small class="mono">aviation to pharma</small></div>
    </div>
-   <div class="lstats">
-    <div><strong id="pc">24</strong><span>products and modules designed</span></div>
-    <div><strong>11</strong><span>industries, from aviation and banking to pharma and government</span></div>
-    <div><strong>Now</strong><span>NeGD × BCAS unified airport operator portal</span></div>
+   <div class="hgrid-wrap">
+    <div class="hgrid" id="hgrid" role="grid" aria-label="Career by month, 2016 to 2026; each column is a quarter"></div>
    </div>
+   <div class="hfoot">
+    <div id="tip" aria-live="polite">Each square is one month. Hover or focus to inspect it.</div>
+    <div class="hleg mono"><span>Earlier</span><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><span>Now</span></div>
+   </div>
+   <div class="hkey mono"><span><i class="c1"></i>Website Toolbox</span><span><i class="c2"></i>QA InfoTech</span><span><i class="c3"></i>EY</span><span><i class="c4"></i>EY · Air India</span><span><i class="c5"></i>Now · NeGD × BCAS</span></div>
   </div>
  </div>
 </section>
@@ -496,24 +521,20 @@ footer a{text-decoration:none}
 
 <script>
 {
-const P=[
- ["Aviation",[["Air India employee portal",3],["Air India ACM & eACM",3],["Air India roster & bidding",3],["Air India claims & benefits",3]]],
- ["Government",[["NeGD × BCAS airport portal",4]]],
- ["Banking",[["IDFC FIRST Bank customer service",3],["Kotak corporate onboarding",3],["ICICI Campus Power",3]]],
- ["Automotive",[["Maruti Suzuki CompetencyHub",3],["Maruti Suzuki social listening dashboard",3],["Renault sales & offers portal",3]]],
- ["FMCG · HR",[["Unilever survey platform",3]]],
- ["Pharma",[["Merck Compass GenAI platform",3],["Wockhardt campaign & KB admin",3]]],
- ["Sustainability",[["ESG Compass",3]]],
- ["Healthcare",[["Allscripts / Veradigm",2]]],
- ["OTT",[["Phunflix",2],["Phando",2]]],
- ["HR tech & apps",[["Validate ME",2],["Quiz application",2]]],
- ["Web & community",[["Forum themes",1],["Landing pages",1],["HTML mailers",1],["Journey builder tool",1]]]];
-document.getElementById('lg').innerHTML=P.map(([ind,ps])=>`<div class="ind"><span>${ind}</span><div class="sqs">${ps.map(([n,l])=>`<button class="sq l${l}" type="button" data-t="${ind} · ${n}" aria-label="${ind}: ${n}"></button>`).join('')}</div></div>`).join('');
-document.getElementById('pc').textContent=P.reduce((t,x)=>t+x[1].length,0);
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const stage=(y,m)=>{const t=y*12+m;
+ if(t<2016*12+6||t>2026*12+11)return null;
+ if(t<=2020*12+2)return[1,'Website Toolbox','Web Designer · forum themes, landing pages, mailers'];
+ if(t<=2022*12+4)return[2,'QA InfoTech','Product Designer · Allscripts, Phunflix, Phando, Validate ME'];
+ if(t>=2026*12+11)return[5,'Now · EY','NeGD × BCAS unified airport portal'];
+ if(t<=2024*12+11)return[4,'EY · Air India','Air India employee portal, plus IDFC, ICICI, ESG Compass'];
+ return[3,'EY','Unilever, Maruti Suzuki, Renault, Kotak, Merck, Wockhardt, NeGD × BCAS']};
+let g='',n=0;
+for(let y=2016;y<=2026;y++)for(let q=0;q<4;q++){if(y===2016&&q<2)continue;g+=`<div class="hq"><span class="lab">${q===0||(y===2016&&q===2)?y:''}</span>`;for(let k=0;k<3;k++){const m=q*3+k,st=stage(y,m);if(!st){g+='<i class="cell empty" aria-hidden="true"></i>';continue}n++;g+=`<button class="cell c${st[0]}" type="button" data-m="${MN[m]} ${y}" data-c="${st[1]}" data-d="${st[2]}" aria-label="${MN[m]} ${y}: ${st[1]}"></button>`}g+='</div>'}
+const hg=document.getElementById('hgrid');hg.innerHTML=g;const hw=hg.parentElement;requestAnimationFrame(()=>{hw.scrollLeft=hw.scrollWidth});document.getElementById('hmMonths').textContent=n;
 const tip=document.getElementById('tip');
-const show=e=>{const b=e.target.closest('button.sq');if(b){const [y,n]=b.dataset.t.split(' · ');tip.innerHTML='';const s=document.createElement('b');s.textContent=n;tip.append(y+' · ',s)}};
-const lg=document.getElementById('lg');lg.addEventListener('mouseover',show);lg.addEventListener('focusin',show);lg.addEventListener('click',show);
-
+const show=e=>{const b=e.target.closest('button.cell');if(!b)return;tip.innerHTML='';const s1=document.createElement('b');s1.textContent=b.dataset.m+' · '+b.dataset.c;tip.append(s1,' — '+b.dataset.d)};
+hg.addEventListener('mouseover',show);hg.addEventListener('focusin',show);hg.addEventListener('click',show);
 const T=[["Research",[["User interviews","15+ interviews with pilots, crew and managers for Air India"],["Card sorting","Miro workshops for Air India and IDFC"],["Usability testing","Air India portal, tested with flight crew"],["Benchmarking","Air India and IDFC competitive studies"]]],
 ["Strategy",[["GenAI product UX","Merck Compass: AI tools for CSV compliance"],["Design leadership","Directing design across Air India platforms"],["Stakeholder workshops","IDFC FIRST Bank roadmap"],["Agile & Lean","Sprint delivery at EY and QA InfoTech"]]],
 ["Structure",[["Information architecture","Air India and IDFC portals"],["User flows","Validate ME, Allscripts consent"],["Wireframes","Paper to digital, many rounds"]]],
