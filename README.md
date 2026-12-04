@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Manish Kumar — Senior Product Designer, Enterprise and Aviation UX"/>
+<a href="https://thecrazymarkin.github.io/resume/"><img src="assets/hero.svg" width="100%" alt="Manish Kumar — Senior Product Designer, Enterprise and Aviation UX"/></a>
+
+### [→ View portfolio website](https://thecrazymarkin.github.io/resume/)
 
 <br/><br/>
 
